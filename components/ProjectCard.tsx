@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-
+// ProjectCard.tsx
 interface ProjectCardProps {
   project: {
     id: number;
@@ -10,9 +10,10 @@ interface ProjectCardProps {
     description: string;
     tags: string[];
     color: string;
+    github?: string;
+    demo?: string;
   };
 }
-
 export default function ProjectCard({ project }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -50,22 +51,38 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           <p className="text-[#9ca3af] flex-1 mb-6">{project.description}</p>
 
           {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 text-xs font-mono rounded-full border border-[#1e2749] text-[#00d9ff] bg-[#00d9ff]/5 hover:bg-[#00d9ff]/10 transition-colors"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          {/* CTA: Live Demo (+ optional GitHub) */}
+<div className="flex flex-wrap gap-3 mt-auto">
+  {project.demo && (
+    <a
+      href={project.demo}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      className="px-3 py-1 rounded border border-[#1e2749] text-[#00d9ff] hover:bg-[#00d9ff]/10 transition-colors"
+    >
+      Live Demo
+    </a>
+  )}
+  {project.github && (
+    <a
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      className="px-3 py-1 rounded border border-[#1e2749] text-[#00d9ff] hover:bg-[#00d9ff]/10 transition-colors"
+    >
+      GitHub
+    </a>
+  )}
+</div>
 
           {/* CTA */}
-          <div className="flex items-center gap-2 text-[#00d9ff] group/cta cursor-pointer">
-            <span className="font-semibold">Explore Project</span>
-            <ArrowRight className={`w-5 h-5 transition-transform duration-300 ${isHovered ? 'translate-x-2' : ''}`} />
-          </div>
+         {/* CTA */}
+         <div className="flex items-center gap-2 text-[#00d9ff] group/cta cursor-pointer">
+          <span className="font-semibold">Explore Project</span>
+          <ArrowRight className={`w-5 h-5 transition-transform duration-300 ${isHovered ? 'translate-x-2' : ''}`} />
+        </div>
         </div>
       </div>
     </div>

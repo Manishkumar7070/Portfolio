@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 const experiences = [
   {
     id: 1,
-    role: '.net Developer',
-    company: 'Wipro',
+    role: 'Full Stack Developer (MERN)',
+    company: 'Intern',
     period: 'June 2025 - September 2025',
     description: 'Leading full-stack development across .NET platforms. Architecting scalable microservices, optimizing database performance, and mentoring junior developers.',
     achievements: ['Architected real-time WebSocket systems', 'Reduced query time by 60%', 'Led team of 4 developers', 'Redis caching optimization'],
@@ -14,7 +14,7 @@ const experiences = [
   {
     id: 2,
     role: 'Full Stack Developer  (MERN)',
-    company: 'Major Project 1',
+    company: 'Intern',
     period: '2024 - 2025',
     description: 'Developed full-stack applications using ASP.NET Framework and MERN stack. Implemented real-time features using WebSocket and optimized database designs.',
     achievements: ['Built 10+ production applications', '.NET & Node.js expertise', 'Real-time system implementation', 'Database optimization specialist'],
@@ -23,7 +23,7 @@ const experiences = [
     id: 3,
     role: 'Backend Developer (C# & ASP.NET)',
     company: 'Wipro',
-    period: '2025 - Present',
+    period: 'Jun 2025 - Sept 2025',
     description: 'Developed robust backend services using C# and ASP.NET Framework. Designed and optimized SQL databases, implemented API solutions and integrations.',
     achievements: ['20+ REST APIs delivered', 'ASP.NET expertise', 'SQL database design', 'Performance optimization'],
   },
